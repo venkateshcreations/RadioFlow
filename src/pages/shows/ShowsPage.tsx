@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Search, Filter, Play, Users, Clock } from 'lucide-react'
+import { Search, Play, Users } from 'lucide-react'
 import { mockShows } from '../../utils/mockData'
 import { ShowCategory } from '../../types'
 import { useAppStore } from '../../store'
@@ -49,9 +49,9 @@ export default function ShowsPage() {
             <button key={cat} onClick={() => setActiveCategory(cat)}
               className="px-4 py-2 rounded-xl text-sm font-medium flex-shrink-0 transition-all"
               style={{
-                background: activeCategory === cat ? 'rgba(124,58,237,0.3)' : 'rgba(255,255,255,0.05)',
+                background: activeCategory === cat ? 'rgba(var(--color-primary-rgb),0.3)' : 'rgba(255,255,255,0.05)',
                 color: activeCategory === cat ? '#a855f7' : '#9ca3af',
-                border: activeCategory === cat ? '1px solid rgba(124,58,237,0.4)' : '1px solid rgba(255,255,255,0.06)',
+                border: activeCategory === cat ? '1px solid rgba(var(--color-primary-rgb),0.4)' : '1px solid rgba(255,255,255,0.06)',
               }}>
               {cat}
             </button>
@@ -76,7 +76,7 @@ export default function ShowsPage() {
                 <button onClick={() => setPlaying(true)}
                   className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                   <div className="w-14 h-14 rounded-full flex items-center justify-center"
-                    style={{ background: 'linear-gradient(135deg, #7c3aed, #22d3ee)', boxShadow: '0 0 25px rgba(124,58,237,0.7)' }}>
+                    style={{ background: 'linear-gradient(135deg, var(--color-primary), var(--color-accent))', boxShadow: '0 0 25px rgba(var(--color-primary-rgb),0.7)' }}>
                     <Play size={22} fill="white" className="text-white ml-1" />
                   </div>
                 </button>
@@ -115,7 +115,7 @@ export default function ShowsPage() {
                   <div className="flex gap-1.5 mt-3 flex-wrap">
                     {show.tags.map(tag => (
                       <span key={tag} className="text-xs px-2 py-0.5 rounded-full"
-                        style={{ background: 'rgba(124,58,237,0.15)', color: '#a855f7' }}>
+                        style={{ background: 'rgba(var(--color-primary-rgb),0.15)', color: '#a855f7' }}>
                         #{tag}
                       </span>
                     ))}

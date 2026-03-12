@@ -1,14 +1,22 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line } from 'recharts'
 import { Users, Radio, TrendingUp, Settings, UserPlus, Plus, Edit3, Trash2, Monitor } from 'lucide-react'
 import { mockAnalytics, mockDJs, mockShows } from '../../utils/mockData'
+import { useAppStore } from '../../store'
+import { ThemeType } from '../../types'
 
-const COLORS = ['#7c3aed', '#22d3ee', '#f59e0b', '#10b981']
+const COLORS = ['var(--color-primary)', 'var(--color-accent)', '#f59e0b', '#10b981']
 
 const weekDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
 export default function AdminPage() {
   const [activeTab, setActiveTab] = useState<'overview' | 'shows' | 'djs' | 'settings'>('overview')
+  const { theme, setTheme } = useAppStore()
+  const [pendingTheme, setPendingTheme] = useState<ThemeType>(theme)
+
+  useEffect(() => {
+    setPendingTheme(theme)
+  }, [theme])
 
   const weeklyData = mockAnalytics.weeklyListeners.map((count, i) => ({
     day: weekDays[i], listeners: count
@@ -25,7 +33,7 @@ export default function AdminPage() {
             <p className="text-gray-400 mt-1">Station management & analytics</p>
           </div>
           <div className="flex items-center gap-2 px-4 py-2 rounded-xl glass"
-            style={{ border: '1px solid rgba(124,58,237,0.2)' }}>
+            style={{ border: '1px solid rgba(var(--color-primary-rgb),0.2)' }}>
             <Monitor size={14} className="text-green-400" />
             <span className="text-xs text-green-400 font-medium">System Online</span>
           </div>
@@ -38,7 +46,7 @@ export default function AdminPage() {
             <button key={tab} onClick={() => setActiveTab(tab)}
               className="px-5 py-2 rounded-lg text-sm font-medium transition-all capitalize"
               style={{
-                background: activeTab === tab ? 'rgba(124,58,237,0.3)' : 'transparent',
+                background: activeTab === tab ? 'rgba(var(--color-primary-rgb),0.3)' : 'transparent',
                 color: activeTab === tab ? '#a855f7' : '#6b7280',
               }}>
               {tab}
@@ -53,7 +61,7 @@ export default function AdminPage() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
                 { label: 'Live Listeners', value: mockAnalytics.liveListeners.toLocaleString(), icon: Users, color: '#a855f7', trend: '+12%' },
-                { label: 'Peak Today', value: mockAnalytics.peakToday.toLocaleString(), icon: TrendingUp, color: '#22d3ee', trend: '+8%' },
+                { label: 'Peak Today', value: mockAnalytics.peakToday.toLocaleString(), icon: TrendingUp, color: 'var(--color-accent)', trend: '+8%' },
                 { label: 'Total Today', value: mockAnalytics.totalToday.toLocaleString(), icon: Radio, color: '#f59e0b', trend: '+23%' },
                 { label: 'Active Shows', value: mockShows.length.toString(), icon: Settings, color: '#10b981', trend: 'stable' },
               ].map(({ label, value, icon: Icon, color, trend }) => (
@@ -76,22 +84,22 @@ export default function AdminPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Weekly listeners */}
               <div className="p-5 rounded-2xl glass"
-                style={{ border: '1px solid rgba(124,58,237,0.15)' }}>
+                style={{ border: '1px solid rgba(var(--color-primary-rgb),0.15)' }}>
                 <h3 className="font-heading font-semibold text-white mb-4">Weekly Listeners</h3>
                 <ResponsiveContainer width="100%" height={200}>
                   <BarChart data={weeklyData}>
                     <XAxis dataKey="day" tick={{ fill: '#6b7280', fontSize: 12 }} axisLine={false} tickLine={false} />
                     <YAxis tick={{ fill: '#6b7280', fontSize: 11 }} axisLine={false} tickLine={false} />
                     <Tooltip
-                      contentStyle={{ background: '#0f0f1a', border: '1px solid rgba(124,58,237,0.3)', borderRadius: 12 }}
+                      contentStyle={{ background: '#0f0f1a', border: '1px solid rgba(var(--color-primary-rgb),0.3)', borderRadius: 12 }}
                       labelStyle={{ color: '#e2e8f0' }}
                       itemStyle={{ color: '#a855f7' }}
                     />
                     <Bar dataKey="listeners" fill="url(#barGradient)" radius={[4, 4, 0, 0]} />
                     <defs>
                       <linearGradient id="barGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#7c3aed" />
-                        <stop offset="100%" stopColor="#22d3ee" stopOpacity={0.4} />
+                        <stop offset="0%" stopColor="var(--color-primary)" />
+                        <stop offset="100%" stopColor="var(--color-accent)" stopOpacity={0.4} />
                       </linearGradient>
                     </defs>
                   </BarChart>
@@ -100,7 +108,7 @@ export default function AdminPage() {
 
               {/* Device breakdown */}
               <div className="p-5 rounded-2xl glass"
-                style={{ border: '1px solid rgba(124,58,237,0.15)' }}>
+                style={{ border: '1px solid rgba(var(--color-primary-rgb),0.15)' }}>
                 <h3 className="font-heading font-semibold text-white mb-4">Device Breakdown</h3>
                 <div className="flex items-center gap-6">
                   <ResponsiveContainer width="50%" height={180}>
@@ -129,7 +137,7 @@ export default function AdminPage() {
 
             {/* Hourly listeners */}
             <div className="p-5 rounded-2xl glass"
-              style={{ border: '1px solid rgba(124,58,237,0.15)' }}>
+              style={{ border: '1px solid rgba(var(--color-primary-rgb),0.15)' }}>
               <h3 className="font-heading font-semibold text-white mb-4">Hourly Listeners Today</h3>
               <ResponsiveContainer width="100%" height={180}>
                 <LineChart data={mockAnalytics.hourlyListeners}>
@@ -137,15 +145,15 @@ export default function AdminPage() {
                     tickFormatter={(v) => `${v}:00`} />
                   <YAxis tick={{ fill: '#6b7280', fontSize: 11 }} axisLine={false} tickLine={false} />
                   <Tooltip
-                    contentStyle={{ background: '#0f0f1a', border: '1px solid rgba(34,211,238,0.3)', borderRadius: 12 }}
+                    contentStyle={{ background: '#0f0f1a', border: '1px solid rgba(var(--color-accent-rgb),0.3)', borderRadius: 12 }}
                     labelStyle={{ color: '#e2e8f0' }}
-                    itemStyle={{ color: '#22d3ee' }}
+                    itemStyle={{ color: 'var(--color-accent)' }}
                     labelFormatter={(v) => `${v}:00`}
                   />
                   <defs>
                     <linearGradient id="lineGradient" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#7c3aed" />
-                      <stop offset="100%" stopColor="#22d3ee" />
+                      <stop offset="0%" stopColor="var(--color-primary)" />
+                      <stop offset="100%" stopColor="var(--color-accent)" />
                     </linearGradient>
                   </defs>
                   <Line type="monotone" dataKey="count" stroke="url(#lineGradient)"
@@ -156,7 +164,7 @@ export default function AdminPage() {
 
             {/* Popular shows */}
             <div className="p-5 rounded-2xl glass"
-              style={{ border: '1px solid rgba(124,58,237,0.15)' }}>
+              style={{ border: '1px solid rgba(var(--color-primary-rgb),0.15)' }}>
               <h3 className="font-heading font-semibold text-white mb-4">Popular Shows</h3>
               <div className="space-y-3">
                 {mockAnalytics.popularShows.map((show, i) => {
@@ -192,13 +200,13 @@ export default function AdminPage() {
             <div className="flex items-center justify-between">
               <h2 className="font-heading font-semibold text-white">Manage Shows</h2>
               <button className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-white"
-                style={{ background: 'linear-gradient(135deg, #7c3aed, #22d3ee)' }}>
+                style={{ background: 'linear-gradient(135deg, var(--color-primary), var(--color-accent))' }}>
                 <Plus size={14} />
                 New Show
               </button>
             </div>
             <div className="rounded-2xl glass overflow-hidden"
-              style={{ border: '1px solid rgba(124,58,237,0.15)' }}>
+              style={{ border: '1px solid rgba(var(--color-primary-rgb),0.15)' }}>
               <div className="divide-y" style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
                 {mockShows.map(show => (
                   <div key={show.id} className="flex items-center gap-4 p-4 hover:bg-white/[0.02] transition-colors">
@@ -236,7 +244,7 @@ export default function AdminPage() {
             <div className="flex items-center justify-between">
               <h2 className="font-heading font-semibold text-white">Manage DJs</h2>
               <button className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-white"
-                style={{ background: 'linear-gradient(135deg, #7c3aed, #22d3ee)' }}>
+                style={{ background: 'linear-gradient(135deg, var(--color-primary), var(--color-accent))' }}>
                 <UserPlus size={14} />
                 Add DJ
               </button>
@@ -296,25 +304,27 @@ export default function AdminPage() {
               <label className="text-xs text-gray-400 font-heading tracking-wider mb-2 block">THEME</label>
               <div className="grid grid-cols-3 gap-3">
                 {[
-                  { label: 'Neon Dark', primary: '#7c3aed', accent: '#22d3ee' },
-                  { label: 'Crimson', primary: '#dc2626', accent: '#f59e0b' },
-                  { label: 'Emerald', primary: '#059669', accent: '#3b82f6' },
-                ].map(theme => (
-                  <button key={theme.label}
+                  { id: 'neon', label: 'Neon Dark', primary: '#7c3aed', accent: '#22d3ee' },
+                  { id: 'crimson', label: 'Crimson', primary: '#dc2626', accent: '#f59e0b' },
+                  { id: 'emerald', label: 'Emerald', primary: '#059669', accent: '#3b82f6' },
+                ].map(t => (
+                  <button key={t.id}
+                    onClick={() => setPendingTheme(t.id as ThemeType)}
                     className="flex flex-col items-center gap-2 p-3 rounded-xl transition-all"
-                    style={{ border: theme.label === 'Neon Dark' ? '1px solid #7c3aed' : '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.04)' }}>
+                    style={{ border: pendingTheme === t.id ? '1px solid var(--color-primary)' : '1px solid rgba(255,255,255,0.08)', background: pendingTheme === t.id ? 'rgba(var(--color-primary-rgb),0.1)' : 'rgba(255,255,255,0.04)' }}>
                     <div className="flex gap-1">
-                      <div className="w-6 h-6 rounded-full" style={{ background: theme.primary }} />
-                      <div className="w-6 h-6 rounded-full" style={{ background: theme.accent }} />
+                      <div className="w-6 h-6 rounded-full" style={{ background: t.primary }} />
+                      <div className="w-6 h-6 rounded-full" style={{ background: t.accent }} />
                     </div>
-                    <span className="text-xs text-gray-300">{theme.label}</span>
+                    <span className="text-xs text-gray-300">{t.label}</span>
                   </button>
                 ))}
               </div>
             </div>
 
-            <button className="px-8 py-3 rounded-xl font-medium text-white"
-              style={{ background: 'linear-gradient(135deg, #7c3aed, #22d3ee)' }}>
+            <button onClick={() => setTheme(pendingTheme)}
+              className="px-8 py-3 rounded-xl font-medium text-white transition-all duration-200 active:scale-95"
+              style={{ background: 'linear-gradient(135deg, var(--color-primary), var(--color-accent))' }}>
               Save Settings
             </button>
           </div>

@@ -1,7 +1,6 @@
 import { useState } from 'react'
-import { Calendar, Clock, ChevronLeft, ChevronRight, Bell } from 'lucide-react'
-import { mockSchedule, mockShows } from '../../utils/mockData'
-import { ScheduleSlot } from '../../types'
+import { Calendar, Bell } from 'lucide-react'
+import { mockSchedule } from '../../utils/mockData'
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const HOURS = Array.from({ length: 24 }, (_, i) => i)
@@ -44,7 +43,7 @@ export default function SchedulePage() {
               <button key={v} onClick={() => setView(v)}
                 className="px-4 py-2 rounded-lg text-sm font-medium transition-all"
                 style={{
-                  background: view === v ? 'rgba(124,58,237,0.4)' : 'transparent',
+                  background: view === v ? 'rgba(var(--color-primary-rgb),0.4)' : 'transparent',
                   color: view === v ? '#a855f7' : '#9ca3af',
                 }}>
                 {v === 'day' ? 'Day View' : 'Week View'}
@@ -63,10 +62,10 @@ export default function SchedulePage() {
                 className="flex flex-col items-center gap-1 px-4 py-3 rounded-2xl flex-shrink-0 transition-all duration-200"
                 style={{
                   background: isSelected
-                    ? 'linear-gradient(135deg, rgba(124,58,237,0.4), rgba(34,211,238,0.2))'
+                    ? 'linear-gradient(135deg, rgba(var(--color-primary-rgb),0.4), rgba(var(--color-accent-rgb),0.2))'
                     : 'rgba(255,255,255,0.04)',
                   border: isSelected
-                    ? '1px solid rgba(124,58,237,0.4)'
+                    ? '1px solid rgba(var(--color-primary-rgb),0.4)'
                     : '1px solid rgba(255,255,255,0.06)',
                   minWidth: '64px',
                 }}>
@@ -82,9 +81,9 @@ export default function SchedulePage() {
 
         {/* Timeline */}
         <div className="rounded-2xl overflow-hidden glass"
-          style={{ border: '1px solid rgba(124,58,237,0.15)' }}>
+          style={{ border: '1px solid rgba(var(--color-primary-rgb),0.15)' }}>
           <div className="p-4 flex items-center gap-2"
-            style={{ borderBottom: '1px solid rgba(255,255,255,0.06)', background: 'rgba(124,58,237,0.05)' }}>
+            style={{ borderBottom: '1px solid rgba(255,255,255,0.06)', background: 'rgba(var(--color-primary-rgb),0.05)' }}>
             <Calendar size={16} className="text-purple-400" />
             <span className="font-heading font-semibold text-white">
               {weekDates[selectedDay]?.toLocaleDateString('en', { weekday: 'long', month: 'long', day: 'numeric' })}
@@ -96,7 +95,7 @@ export default function SchedulePage() {
             <div className="absolute left-16 right-0 z-10 flex items-center pointer-events-none"
               style={{ top: `${(currentHour / 24) * 100}%` }}>
               <div className="w-2 h-2 rounded-full bg-cyan-400 flex-shrink-0" />
-              <div className="flex-1 h-px" style={{ background: 'rgba(34,211,238,0.5)' }} />
+              <div className="flex-1 h-px" style={{ background: 'rgba(var(--color-accent-rgb),0.5)' }} />
             </div>
 
             <div className="divide-y" style={{ borderColor: 'rgba(255,255,255,0.04)' }}>
@@ -109,7 +108,7 @@ export default function SchedulePage() {
 
                 return (
                   <div key={hour} className="flex items-stretch min-h-[3rem]"
-                    style={{ background: isCurrent ? 'rgba(34,211,238,0.03)' : 'transparent' }}>
+                    style={{ background: isCurrent ? 'rgba(var(--color-accent-rgb),0.03)' : 'transparent' }}>
                     {/* Hour label */}
                     <div className="w-16 flex-shrink-0 flex items-center justify-center px-3">
                       <span className={`text-xs font-mono ${isCurrent ? 'text-cyan-400' : 'text-gray-600'}`}>
@@ -123,12 +122,12 @@ export default function SchedulePage() {
                         <div className={`flex items-center gap-3 p-3 rounded-xl transition-all duration-200 ${!isPast ? 'hover:border-purple-400/50' : ''}`}
                           style={{
                             background: slot.isLive
-                              ? 'linear-gradient(135deg, rgba(124,58,237,0.2), rgba(34,211,238,0.1))'
+                              ? 'linear-gradient(135deg, rgba(var(--color-primary-rgb),0.2), rgba(var(--color-accent-rgb),0.1))'
                               : isPast
                               ? 'rgba(255,255,255,0.03)'
                               : 'rgba(255,255,255,0.06)',
                             border: slot.isLive
-                              ? '1px solid rgba(124,58,237,0.4)'
+                              ? '1px solid rgba(var(--color-primary-rgb),0.4)'
                               : isPast
                               ? '1px solid rgba(255,255,255,0.03)'
                               : '1px solid rgba(255,255,255,0.08)',
@@ -163,7 +162,7 @@ export default function SchedulePage() {
                               <button onClick={() => toggleReminder(slot.id)}
                                 className="p-1.5 rounded-lg transition-all"
                                 style={{
-                                  background: reminders.has(slot.id) ? 'rgba(124,58,237,0.3)' : 'rgba(255,255,255,0.06)',
+                                  background: reminders.has(slot.id) ? 'rgba(var(--color-primary-rgb),0.3)' : 'rgba(255,255,255,0.06)',
                                   color: reminders.has(slot.id) ? '#a855f7' : '#6b7280',
                                 }}>
                                 <Bell size={14} fill={reminders.has(slot.id) ? '#a855f7' : 'none'} />

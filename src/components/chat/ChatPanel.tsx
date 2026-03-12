@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { Send, MessageCircle, X, Smile } from 'lucide-react'
+import { Send, MessageCircle, X } from 'lucide-react'
 import { useAppStore } from '../../store'
 import { ChatMessage } from '../../types'
 import { mockMessages } from '../../utils/mockData'
@@ -7,7 +7,7 @@ import { mockMessages } from '../../utils/mockData'
 const EMOJIS = ['🔥', '❤️', '🎵', '🙌', '💜', '🌊', '⚡', '🎧']
 
 export default function ChatPanel() {
-  const { isOpen, setOpen, messages, addMessage, user, unreadCount, clearUnread } = useAppStore()
+  const { isOpen, setOpen, user, unreadCount, clearUnread } = useAppStore()
   const [input, setInput] = useState('')
   const [allMessages, setAllMessages] = useState<ChatMessage[]>(mockMessages)
   const messagesEndRef = useRef<HTMLDivElement>(null)
@@ -65,8 +65,8 @@ export default function ChatPanel() {
       <button onClick={() => setOpen(!isOpen)}
         className="fixed right-4 bottom-28 z-40 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-200 active:scale-95"
         style={{
-          background: 'linear-gradient(135deg, #7c3aed, #22d3ee)',
-          boxShadow: '0 0 20px rgba(124,58,237,0.5)',
+          background: 'linear-gradient(135deg, var(--color-primary), var(--color-accent))',
+          boxShadow: '0 0 20px rgba(var(--color-primary-rgb),0.5)',
         }}>
         <MessageCircle size={20} className="text-white" />
         {unreadCount > 0 && (
@@ -79,11 +79,11 @@ export default function ChatPanel() {
       {/* Chat panel */}
       {isOpen && (
         <div className="fixed right-4 bottom-28 z-40 w-80 h-[28rem] rounded-2xl flex flex-col overflow-hidden glass-dark"
-          style={{ border: '1px solid rgba(124,58,237,0.2)', boxShadow: '0 0 40px rgba(124,58,237,0.2)' }}>
+          style={{ border: '1px solid rgba(var(--color-primary-rgb),0.2)', boxShadow: '0 0 40px rgba(var(--color-primary-rgb),0.2)' }}>
           
           {/* Header */}
           <div className="px-4 py-3 flex items-center justify-between"
-            style={{ borderBottom: '1px solid rgba(124,58,237,0.15)', background: 'rgba(124,58,237,0.1)' }}>
+            style={{ borderBottom: '1px solid rgba(var(--color-primary-rgb),0.15)', background: 'rgba(var(--color-primary-rgb),0.1)' }}>
             <div className="flex items-center gap-2">
               <span className="live-dot" />
               <span className="text-sm font-heading font-semibold text-white">Live Chat</span>
@@ -101,8 +101,8 @@ export default function ChatPanel() {
                 <div className="w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center text-xs font-bold"
                   style={{
                     background: msg.isDJ
-                      ? 'linear-gradient(135deg, #7c3aed, #22d3ee)'
-                      : 'rgba(124,58,237,0.3)',
+                      ? 'linear-gradient(135deg, var(--color-primary), var(--color-accent))'
+                      : 'rgba(var(--color-primary-rgb),0.3)',
                   }}>
                   {msg.username[0].toUpperCase()}
                 </div>
@@ -110,7 +110,7 @@ export default function ChatPanel() {
                   <div className="flex items-center gap-1.5 mb-0.5">
                     <span className={`text-xs font-medium ${msg.isDJ ? 'text-cyan-400' : 'text-gray-400'}`}>
                       {msg.username}
-                      {msg.isDJ && <span className="ml-1 text-xs px-1 py-0.5 rounded" style={{ background: 'rgba(34,211,238,0.2)', color: '#22d3ee' }}>DJ</span>}
+                      {msg.isDJ && <span className="ml-1 text-xs px-1 py-0.5 rounded" style={{ background: 'rgba(var(--color-accent-rgb),0.2)', color: 'var(--color-accent)' }}>DJ</span>}
                     </span>
                     <span className="text-xs text-gray-600">{formatTime(msg.timestamp)}</span>
                   </div>
@@ -123,11 +123,11 @@ export default function ChatPanel() {
                   }`}
                     style={{
                       background: msg.userId === user?.id
-                        ? 'linear-gradient(135deg, rgba(124,58,237,0.6), rgba(124,58,237,0.4))'
+                        ? 'linear-gradient(135deg, rgba(var(--color-primary-rgb),0.6), rgba(var(--color-primary-rgb),0.4))'
                         : msg.isDJ
-                        ? 'linear-gradient(135deg, rgba(34,211,238,0.2), rgba(34,211,238,0.1))'
+                        ? 'linear-gradient(135deg, rgba(var(--color-accent-rgb),0.2), rgba(var(--color-accent-rgb),0.1))'
                         : 'rgba(255,255,255,0.07)',
-                      border: msg.isDJ ? '1px solid rgba(34,211,238,0.3)' : 'none',
+                      border: msg.isDJ ? '1px solid rgba(var(--color-accent-rgb),0.3)' : 'none',
                     }}>
                     {msg.content}
                   </div>
@@ -161,7 +161,7 @@ export default function ChatPanel() {
 
           {/* Input */}
           <div className="px-3 py-3 flex gap-2"
-            style={{ borderTop: '1px solid rgba(124,58,237,0.15)' }}>
+            style={{ borderTop: '1px solid rgba(var(--color-primary-rgb),0.15)' }}>
             <input
               type="text"
               value={input}
@@ -169,11 +169,11 @@ export default function ChatPanel() {
               onKeyDown={(e) => e.key === 'Enter' && sendMessage()}
               placeholder="Say something..."
               className="flex-1 bg-transparent text-sm text-white placeholder-gray-500 outline-none px-3 py-1.5 rounded-lg"
-              style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(124,58,237,0.2)' }}
+              style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(var(--color-primary-rgb),0.2)' }}
             />
             <button onClick={sendMessage}
               className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-              style={{ background: 'linear-gradient(135deg, #7c3aed, #22d3ee)' }}>
+              style={{ background: 'linear-gradient(135deg, var(--color-primary), var(--color-accent))' }}>
               <Send size={14} className="text-white" />
             </button>
           </div>

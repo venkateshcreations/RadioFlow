@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Radio, Mic, List, Users, Send, Check, X, Volume2, Play, Pause, SkipForward, Plus } from 'lucide-react'
+import { Radio, Send, Check, X, Volume2, Play, Pause, SkipForward, Plus } from 'lucide-react'
 import { mockRequests, mockMessages } from '../../utils/mockData'
 import { useAppStore } from '../../store'
 
@@ -31,7 +31,7 @@ export default function DJDashboardPage() {
 
   const stats = [
     { label: 'Live Listeners', value: listenerCount.toLocaleString(), color: '#a855f7' },
-    { label: 'Peak This Session', value: '1,892', color: '#22d3ee' },
+    { label: 'Peak This Session', value: '1,892', color: 'var(--color-accent)' },
     { label: 'Song Requests', value: requests.filter(r => r.status === 'pending').length.toString(), color: '#f59e0b' },
     { label: 'Session Duration', value: '2h 14m', color: '#10b981' },
   ]
@@ -51,8 +51,8 @@ export default function DJDashboardPage() {
             style={{
               background: broadcasting
                 ? 'linear-gradient(135deg, #ef4444, #dc2626)'
-                : 'linear-gradient(135deg, #7c3aed, #22d3ee)',
-              boxShadow: broadcasting ? '0 0 25px rgba(239,68,68,0.5)' : '0 0 20px rgba(124,58,237,0.4)',
+                : 'linear-gradient(135deg, var(--color-primary), var(--color-accent))',
+              boxShadow: broadcasting ? '0 0 25px rgba(239,68,68,0.5)' : '0 0 20px rgba(var(--color-primary-rgb),0.4)',
             }}>
             <Radio size={18} />
             {broadcasting ? 'End Broadcast' : 'Go Live'}
@@ -91,11 +91,11 @@ export default function DJDashboardPage() {
           <div className="space-y-5">
             {/* Now playing */}
             <div className="rounded-2xl p-5 glass"
-              style={{ border: '1px solid rgba(124,58,237,0.2)' }}>
+              style={{ border: '1px solid rgba(var(--color-primary-rgb),0.2)' }}>
               <p className="text-xs text-purple-400 font-heading tracking-wider mb-3">NOW PLAYING</p>
               <div className="text-center mb-4">
                 <div className="w-24 h-24 rounded-2xl mx-auto overflow-hidden mb-3"
-                  style={{ boxShadow: isPlaying ? '0 0 25px rgba(124,58,237,0.6)' : 'none' }}>
+                  style={{ boxShadow: isPlaying ? '0 0 25px rgba(var(--color-primary-rgb),0.6)' : 'none' }}>
                   <img src="https://images.unsplash.com/photo-1571330735066-03aaa9429d89?w=200&q=80"
                     alt="Cover" className="w-full h-full object-cover" />
                 </div>
@@ -110,7 +110,7 @@ export default function DJDashboardPage() {
                 </button>
                 <button onClick={() => setPlaying(!isPlaying)}
                   className="w-12 h-12 rounded-full flex items-center justify-center"
-                  style={{ background: 'linear-gradient(135deg, #7c3aed, #22d3ee)', boxShadow: '0 0 20px rgba(124,58,237,0.5)' }}>
+                  style={{ background: 'linear-gradient(135deg, var(--color-primary), var(--color-accent))', boxShadow: '0 0 20px rgba(var(--color-primary-rgb),0.5)' }}>
                   {isPlaying ? <Pause size={20} className="text-white" /> : <Play size={20} className="text-white ml-0.5" />}
                 </button>
                 <button className="p-2 text-gray-400 hover:text-white transition-colors">
@@ -127,7 +127,7 @@ export default function DJDashboardPage() {
 
             {/* Announcement */}
             <div className="rounded-2xl p-5 glass"
-              style={{ border: '1px solid rgba(124,58,237,0.15)' }}>
+              style={{ border: '1px solid rgba(var(--color-primary-rgb),0.15)' }}>
               <p className="text-xs text-cyan-400 font-heading tracking-wider mb-3">SEND ANNOUNCEMENT</p>
               <textarea
                 value={announcement}
@@ -139,7 +139,7 @@ export default function DJDashboardPage() {
               />
               <button onClick={sendAnnouncement}
                 className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium text-white"
-                style={{ background: 'linear-gradient(135deg, #7c3aed, #22d3ee)' }}>
+                style={{ background: 'linear-gradient(135deg, var(--color-primary), var(--color-accent))' }}>
                 <Send size={14} />
                 Broadcast Message
               </button>
@@ -166,7 +166,7 @@ export default function DJDashboardPage() {
                 <button key={tab} onClick={() => setActiveTab(tab)}
                   className="flex-1 py-2 rounded-lg text-sm font-medium transition-all capitalize"
                   style={{
-                    background: activeTab === tab ? 'rgba(124,58,237,0.3)' : 'transparent',
+                    background: activeTab === tab ? 'rgba(var(--color-primary-rgb),0.3)' : 'transparent',
                     color: activeTab === tab ? '#a855f7' : '#6b7280',
                   }}>
                   {tab}
@@ -182,7 +182,7 @@ export default function DJDashboardPage() {
             {/* Playlist tab */}
             {activeTab === 'playlist' && (
               <div className="rounded-2xl glass overflow-hidden"
-                style={{ border: '1px solid rgba(124,58,237,0.15)' }}>
+                style={{ border: '1px solid rgba(var(--color-primary-rgb),0.15)' }}>
                 <div className="p-4 flex items-center justify-between"
                   style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                   <span className="font-heading font-semibold text-white">Playlist Queue</span>
@@ -216,7 +216,7 @@ export default function DJDashboardPage() {
             {/* Requests tab */}
             {activeTab === 'requests' && (
               <div className="rounded-2xl glass overflow-hidden"
-                style={{ border: '1px solid rgba(124,58,237,0.15)' }}>
+                style={{ border: '1px solid rgba(var(--color-primary-rgb),0.15)' }}>
                 <div className="p-4"
                   style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                   <span className="font-heading font-semibold text-white">Song Requests</span>
@@ -244,7 +244,7 @@ export default function DJDashboardPage() {
                         <span className="text-xs px-2 py-0.5 rounded-full capitalize flex-shrink-0"
                           style={{
                             background: req.status === 'playing' ? 'rgba(16,185,129,0.2)' :
-                              req.status === 'approved' ? 'rgba(124,58,237,0.2)' : 'rgba(239,68,68,0.2)',
+                              req.status === 'approved' ? 'rgba(var(--color-primary-rgb),0.2)' : 'rgba(239,68,68,0.2)',
                             color: req.status === 'playing' ? '#10b981' :
                               req.status === 'approved' ? '#a855f7' : '#ef4444',
                           }}>
@@ -260,7 +260,7 @@ export default function DJDashboardPage() {
             {/* Chat tab */}
             {activeTab === 'chat' && (
               <div className="rounded-2xl glass overflow-hidden h-80 flex flex-col"
-                style={{ border: '1px solid rgba(124,58,237,0.15)' }}>
+                style={{ border: '1px solid rgba(var(--color-primary-rgb),0.15)' }}>
                 <div className="p-4 flex items-center gap-2"
                   style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                   <span className="live-dot" />
@@ -270,7 +270,7 @@ export default function DJDashboardPage() {
                   {mockMessages.map(msg => (
                     <div key={msg.id} className="flex gap-2">
                       <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs flex-shrink-0"
-                        style={{ background: msg.isDJ ? 'linear-gradient(135deg, #7c3aed, #22d3ee)' : 'rgba(124,58,237,0.3)' }}>
+                        style={{ background: msg.isDJ ? 'linear-gradient(135deg, var(--color-primary), var(--color-accent))' : 'rgba(var(--color-primary-rgb),0.3)' }}>
                         {msg.username[0]}
                       </div>
                       <div>

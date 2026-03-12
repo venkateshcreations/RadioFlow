@@ -1,5 +1,6 @@
 import { create } from 'zustand'
-import { Track, ChatMessage, SongRequest, User } from '../types'
+import { Track, ChatMessage, SongRequest, User, ThemeType } from '../types'
+import { fetchTopStations, fetchStationsByTag } from '../utils/radioApi'
 
 interface PlayerState {
   isPlaying: boolean
@@ -11,12 +12,15 @@ interface PlayerState {
   streamUrl: string
   bufferPercent: number
   showMiniPlayer: boolean
+  stations: Track[]
+  isLoadingStations: boolean
   setPlaying: (playing: boolean) => void
   setVolume: (vol: number) => void
   toggleMute: () => void
   setTrack: (track: Track | null) => void
   setListenerCount: (count: number) => void
   toggleMiniPlayer: () => void
+  fetchStations: (tag?: string) => Promise<void>
 }
 
 interface ChatState {
@@ -44,6 +48,8 @@ interface AuthState {
 interface AppState extends PlayerState, ChatState, RequestState, AuthState {
   sidebarOpen: boolean
   setSidebarOpen: (open: boolean) => void
+  theme: ThemeType
+  setTheme: (theme: ThemeType) => void
 }
 
 export const useAppStore = create<AppState>((set) => ({
@@ -52,24 +58,29 @@ export const useAppStore = create<AppState>((set) => ({
   isLive: true,
   volume: 0.8,
   isMuted: false,
-  currentTrack: {
-    id: 'track-1',
-    title: 'Phantom Circuit',
-    artist: 'NOVA X',
-    duration: 480,
-    coverUrl: 'https://images.unsplash.com/photo-1571330735066-03aaa9429d89?w=300&q=80',
-    genre: 'Techno',
-  },
-  listenerCount: 1247,
-  streamUrl: 'https://stream.radioflow.fm/live',
+  currentTrack: null,
+  listenerCount: 0,
+  streamUrl: '',
   bufferPercent: 0,
   showMiniPlayer: false,
+  stations: [],
+  isLoadingStations: false,
   setPlaying: (playing) => set({ isPlaying: playing }),
   setVolume: (vol) => set({ volume: vol, isMuted: vol === 0 }),
   toggleMute: () => set((state) => ({ isMuted: !state.isMuted })),
   setTrack: (track) => set({ currentTrack: track }),
   setListenerCount: (count) => set({ listenerCount: count }),
   toggleMiniPlayer: () => set((state) => ({ showMiniPlayer: !state.showMiniPlayer })),
+  fetchStations: async (tag?: string) => {
+    set({ isLoadingStations: true })
+    try {
+      const stations = tag ? await fetchStationsByTag(tag) : await fetchTopStations()
+      set({ stations, isLoadingStations: false })
+    } catch (error) {
+      console.error('Error fetching stations:', error)
+      set({ isLoadingStations: false })
+    }
+  },
 
   // Chat
   messages: [],
@@ -106,4 +117,6 @@ export const useAppStore = create<AppState>((set) => ({
   // UI
   sidebarOpen: false,
   setSidebarOpen: (open) => set({ sidebarOpen: open }),
+  theme: 'neon',
+  setTheme: (theme) => set({ theme }),
 }))

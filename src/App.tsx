@@ -1,4 +1,6 @@
+import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { useAppStore } from './store'
 import Layout from './layouts/Layout'
 import HomePage from './pages/home/HomePage'
 import LivePage from './pages/live/LivePage'
@@ -9,6 +11,12 @@ import DJDashboardPage from './pages/dj/DJDashboardPage'
 import AdminPage from './pages/admin/AdminPage'
 
 export default function App() {
+  const theme = useAppStore(state => state.theme)
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+  }, [theme])
+
   return (
     <BrowserRouter>
       <Layout>

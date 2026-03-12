@@ -7,10 +7,26 @@
 :root {
   --color-primary: #7c3aed;
   --color-accent: #22d3ee;
+  --color-primary-rgb: 124, 58, 237;
+  --color-accent-rgb: 34, 211, 238;
   --color-bg: #050508;
   --color-surface: #0f0f1a;
   --color-surface-2: #1a1a2e;
   --scrollbar-width: 6px;
+}
+
+[data-theme="crimson"] {
+  --color-primary: #dc2626;
+  --color-accent: #f59e0b;
+  --color-primary-rgb: 220, 38, 38;
+  --color-accent-rgb: 245, 158, 11;
+}
+
+[data-theme="emerald"] {
+  --color-primary: #059669;
+  --color-accent: #3b82f6;
+  --color-primary-rgb: 5, 150, 105;
+  --color-accent-rgb: 59, 130, 246;
 }
 
 * {
@@ -60,22 +76,22 @@ body::before {
 /* Neon glow utilities */
 @layer utilities {
   .neon-purple {
-    text-shadow: 0 0 10px #7c3aed, 0 0 20px #7c3aed, 0 0 40px #7c3aed;
+    text-shadow: 0 0 10px var(--color-primary), 0 0 20px var(--color-primary), 0 0 40px var(--color-primary);
   }
   .neon-cyan {
-    text-shadow: 0 0 10px #22d3ee, 0 0 20px #22d3ee, 0 0 40px #22d3ee;
+    text-shadow: 0 0 10px var(--color-accent), 0 0 20px var(--color-accent), 0 0 40px var(--color-accent);
   }
   .glow-purple {
-    box-shadow: 0 0 15px rgba(124, 58, 237, 0.5), 0 0 30px rgba(124, 58, 237, 0.2);
+    box-shadow: 0 0 15px rgba(var(--color-primary-rgb), 0.5), 0 0 30px rgba(var(--color-primary-rgb), 0.2);
   }
   .glow-cyan {
-    box-shadow: 0 0 15px rgba(34, 211, 238, 0.5), 0 0 30px rgba(34, 211, 238, 0.2);
+    box-shadow: 0 0 15px rgba(var(--color-accent-rgb), 0.5), 0 0 30px rgba(var(--color-accent-rgb), 0.2);
   }
   .glass {
     background: rgba(15, 15, 26, 0.7);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(124, 58, 237, 0.15);
+    border: 1px solid rgba(var(--color-primary-rgb), 0.15);
   }
   .glass-dark {
     background: rgba(5, 5, 8, 0.8);
@@ -84,7 +100,7 @@ body::before {
     border: 1px solid rgba(255, 255, 255, 0.05);
   }
   .gradient-text {
-    background: linear-gradient(135deg, #a855f7, #22d3ee);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -104,7 +120,7 @@ body::before {
 .eq-bar {
   display: inline-block;
   width: 3px;
-  background: linear-gradient(to top, #7c3aed, #22d3ee);
+  background: linear-gradient(to top, var(--color-primary), var(--color-accent));
   border-radius: 2px;
   transform-origin: bottom;
   animation: eq-bounce 1.2s ease-in-out infinite;
@@ -154,7 +170,7 @@ body::before {
 
 /* Waveform animation */
 .waveform-bar {
-  background: linear-gradient(to top, #7c3aed, #22d3ee);
+  background: linear-gradient(to top, var(--color-primary), var(--color-accent));
   border-radius: 2px;
   animation: waveform 1s ease-in-out infinite alternate;
 }
@@ -169,8 +185,8 @@ body::before {
 }
 .card-hover:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(124, 58, 237, 0.2);
-  border-color: rgba(124, 58, 237, 0.4);
+  box-shadow: 0 20px 40px rgba(var(--color-primary-rgb), 0.2);
+  border-color: rgba(var(--color-primary-rgb), 0.4);
 }
 
 /* Range input styling */
@@ -191,8 +207,8 @@ input[type="range"]::-webkit-slider-thumb {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #a855f7, #22d3ee);
-  box-shadow: 0 0 8px rgba(124, 58, 237, 0.6);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  box-shadow: 0 0 8px rgba(var(--color-primary-rgb), 0.6);
   margin-top: -5px;
 }
 input[type="range"]::-moz-range-track {
@@ -204,6 +220,6 @@ input[type="range"]::-moz-range-thumb {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #a855f7, #22d3ee);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
   border: none;
 }

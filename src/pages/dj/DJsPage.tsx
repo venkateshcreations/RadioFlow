@@ -23,7 +23,7 @@ export default function DJsPage() {
               onClick={() => setSelected(selected?.id === dj.id ? null : dj)}
               className="rounded-2xl overflow-hidden cursor-pointer card-hover"
               style={{
-                border: selected?.id === dj.id ? '1px solid rgba(124,58,237,0.5)' : '1px solid rgba(255,255,255,0.06)',
+                border: selected?.id === dj.id ? '1px solid rgba(var(--color-primary-rgb),0.5)' : '1px solid rgba(255,255,255,0.06)',
                 background: 'rgba(15,15,26,0.7)',
               }}>
               
@@ -48,7 +48,7 @@ export default function DJsPage() {
                   <div className="w-16 h-16 rounded-2xl overflow-hidden flex-shrink-0"
                     style={{
                       border: dj.isOnAir ? '2px solid #a855f7' : '2px solid rgba(255,255,255,0.15)',
-                      boxShadow: dj.isOnAir ? '0 0 20px rgba(124,58,237,0.6)' : 'none',
+                      boxShadow: dj.isOnAir ? '0 0 20px rgba(var(--color-primary-rgb),0.6)' : 'none',
                     }}>
                     <img src={dj.avatarUrl} alt={dj.name} className="w-full h-full object-cover" />
                   </div>
@@ -73,7 +73,7 @@ export default function DJsPage() {
                 <div className="flex flex-wrap gap-1.5 mb-3">
                   {dj.genres.map(g => (
                     <span key={g} className="text-xs px-2.5 py-1 rounded-full font-medium"
-                      style={{ background: 'rgba(124,58,237,0.15)', color: '#a855f7', border: '1px solid rgba(124,58,237,0.2)' }}>
+                      style={{ background: 'rgba(var(--color-primary-rgb),0.15)', color: '#a855f7', border: '1px solid rgba(var(--color-primary-rgb),0.2)' }}>
                       {g}
                     </span>
                   ))}
@@ -103,7 +103,7 @@ export default function DJsPage() {
                     </a>
                   )}
                   <button className="ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-purple-400 transition-all"
-                    style={{ background: 'rgba(124,58,237,0.15)', border: '1px solid rgba(124,58,237,0.2)' }}>
+                    style={{ background: 'rgba(var(--color-primary-rgb),0.15)', border: '1px solid rgba(var(--color-primary-rgb),0.2)' }}>
                     <ExternalLink size={12} />
                     Profile
                   </button>

@@ -1,19 +1,22 @@
-import { useState, useEffect } from 'react'
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { Play, Radio, Users, TrendingUp, ChevronRight, Headphones, Star } from 'lucide-react'
+import { Play, Radio, Users, TrendingUp, ChevronRight, Activity } from 'lucide-react'
 import { useAppStore } from '../../store'
-import { mockShows, mockDJs, mockSchedule } from '../../utils/mockData'
+import { mockSchedule, mockDJs } from '../../utils/mockData'
 
 export default function HomePage() {
-  const { isPlaying, setPlaying, currentTrack, listenerCount } = useAppStore()
-  const [time, setTime] = useState(new Date())
-  const liveShow = mockShows.find(s => s.isLive)
+  const { isPlaying, setPlaying, currentTrack, listenerCount, setTrack, stations, isLoadingStations, fetchStations } = useAppStore()
+  
+  // Real station fallback for the hero if we have them
+  const liveShow = currentTrack || (stations.length > 0 ? stations[0] : null)
   const upcomingSlots = mockSchedule.slice(1, 4)
 
   useEffect(() => {
-    const t = setInterval(() => setTime(new Date()), 1000)
-    return () => clearInterval(t)
-  }, [])
+    // Fetch real stations on mount
+    if (stations.length === 0) {
+      fetchStations()
+    }
+  }, [fetchStations, stations.length])
 
   return (
     <div className="page-enter min-h-screen pb-24">
@@ -28,11 +31,11 @@ export default function HomePage() {
               style={{ filter: 'blur(40px)' }} />
           )}
           <div className="absolute inset-0"
-            style={{ background: 'linear-gradient(135deg, rgba(124,58,237,0.15) 0%, transparent 50%, rgba(34,211,238,0.08) 100%)' }} />
+            style={{ background: 'linear-gradient(135deg, rgba(var(--color-primary-rgb),0.15) 0%, transparent 50%, rgba(var(--color-accent-rgb),0.08) 100%)' }} />
           <div className="absolute inset-0 scanline" />
           {/* Grid lines */}
           <div className="absolute inset-0 opacity-5"
-            style={{ backgroundImage: 'linear-gradient(rgba(124,58,237,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(124,58,237,0.5) 1px, transparent 1px)', backgroundSize: '60px 60px' }} />
+            style={{ backgroundImage: 'linear-gradient(rgba(var(--color-primary-rgb),0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--color-primary-rgb),0.5) 1px, transparent 1px)', backgroundSize: '60px 60px' }} />
         </div>
 
         <div className="relative z-10 w-full px-6 lg:px-10 pt-20 lg:pt-0">
@@ -51,30 +54,31 @@ export default function HomePage() {
             {/* Title */}
             <h1 className="font-heading font-extrabold mb-4"
               style={{ fontSize: 'clamp(2.5rem, 7vw, 5.5rem)', lineHeight: 1.1 }}>
-              <span className="gradient-text">The Future</span>
+              <span className="gradient-text">The Worldwide</span>
               <br />
-              <span className="text-white">of Radio is</span>
+              <span className="text-white">Radio Network</span>
               <br />
-              <span className="text-white">Here.</span>
+              <span className="text-white">Is Alive.</span>
             </h1>
 
             {/* Current show info */}
             {liveShow && (
               <div className="flex items-center gap-4 mb-8">
                 <div className="w-14 h-14 rounded-xl overflow-hidden flex-shrink-0"
-                  style={{ boxShadow: '0 0 20px rgba(124,58,237,0.5)' }}>
-                  <img src={liveShow.coverUrl} alt={liveShow.title} className="w-full h-full object-cover" />
+                  style={{ boxShadow: '0 0 20px rgba(var(--color-primary-rgb),0.5)', background: 'rgba(255,255,255,0.1)' }}>
+                  <img src={liveShow.coverUrl} alt={liveShow.title} className="w-full h-full object-cover" 
+                    onError={(e) => (e.currentTarget.src = 'https://images.unsplash.com/photo-1598555819779-16b7be352b21?w=300&q=80')} />
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400 font-heading tracking-wider">NOW PLAYING</p>
+                  <p className="text-xs text-gray-400 font-heading tracking-wider">{isPlaying ? 'NOW PLAYING' : 'READY TO PLAY'}</p>
                   <p className="font-heading font-bold text-white text-lg">{liveShow.title}</p>
-                  <p className="text-sm text-gray-400">with {liveShow.djName}</p>
+                  <p className="text-sm text-gray-400">{liveShow.artist}</p>
                 </div>
                 {/* Waveform */}
                 <div className="hidden sm:flex items-end gap-1 h-12 ml-4">
                   {Array.from({ length: 20 }).map((_, i) => (
                     <div key={i} className="waveform-bar w-1"
-                      style={{ height: `${Math.random() * 100}%`, animationDelay: `${i * 0.08}s`, animationDuration: `${0.8 + Math.random() * 0.6}s` }} />
+                      style={{ height: isPlaying ? `${Math.random() * 100}%` : '5%', animationDelay: `${i * 0.08}s`, animationDuration: `${0.8 + Math.random() * 0.6}s` }} />
                   ))}
                 </div>
               </div>
@@ -82,11 +86,14 @@ export default function HomePage() {
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap gap-4">
-              <button onClick={() => setPlaying(!isPlaying)}
+              <button onClick={() => {
+                  if (!currentTrack && liveShow) setTrack(liveShow);
+                  setPlaying(!isPlaying)
+                }}
                 className="flex items-center gap-3 px-8 py-4 rounded-2xl font-heading font-bold text-white transition-all duration-200 active:scale-95"
                 style={{
-                  background: 'linear-gradient(135deg, #7c3aed, #4c1d95)',
-                  boxShadow: isPlaying ? '0 0 30px rgba(124,58,237,0.6)' : '0 0 15px rgba(124,58,237,0.3)',
+                  background: 'linear-gradient(135deg, var(--color-primary), #4c1d95)',
+                  boxShadow: isPlaying ? '0 0 30px rgba(var(--color-primary-rgb),0.6)' : '0 0 15px rgba(var(--color-primary-rgb),0.3)',
                 }}>
                 {isPlaying ? (
                   <>
@@ -106,7 +113,7 @@ export default function HomePage() {
                 className="flex items-center gap-2 px-6 py-4 rounded-2xl font-heading font-semibold text-white transition-all duration-200 hover:border-purple-400"
                 style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)' }}>
                 <Radio size={18} />
-                View Schedule
+                Explore Stations
               </Link>
             </div>
           </div>
@@ -116,7 +123,7 @@ export default function HomePage() {
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-500">
           <span className="text-xs font-heading tracking-widest">EXPLORE</span>
           <div className="w-px h-8 animate-bounce"
-            style={{ background: 'linear-gradient(to bottom, rgba(124,58,237,0.8), transparent)' }} />
+            style={{ background: 'linear-gradient(to bottom, rgba(var(--color-primary-rgb),0.8), transparent)' }} />
         </div>
       </section>
 
@@ -125,9 +132,9 @@ export default function HomePage() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
             { label: 'Live Listeners', value: listenerCount.toLocaleString(), icon: Users, color: '#a855f7' },
-            { label: 'Shows Today', value: '12', icon: Radio, color: '#22d3ee' },
-            { label: 'Active DJs', value: '4', icon: Headphones, color: '#f59e0b' },
-            { label: 'Peak Today', value: '2,134', icon: TrendingUp, color: '#10b981' },
+            { label: 'Total Stations', value: '40,000+', icon: Radio, color: 'var(--color-accent)' },
+            { label: 'Active Streams', value: stations.length.toString(), icon: Activity, color: '#f59e0b' },
+            { label: 'Countries', value: '180+', icon: TrendingUp, color: '#10b981' },
           ].map(({ label, value, icon: Icon, color }) => (
             <div key={label} className="rounded-2xl p-5 glass card-hover"
               style={{ border: '1px solid rgba(255,255,255,0.06)' }}>
@@ -141,47 +148,60 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured Shows */}
+      {/* Top Global Stations */}
       <section className="px-6 lg:px-10 py-8">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="font-heading font-bold text-2xl text-white">Featured Shows</h2>
-          <Link to="/shows" className="flex items-center gap-1 text-sm text-purple-400 hover:text-cyan-400 transition-colors">
-            View all <ChevronRight size={16} />
-          </Link>
+          <h2 className="font-heading font-bold text-2xl text-white">Top Global Stations</h2>
+          <button onClick={() => fetchStations()} className="text-sm text-purple-400 hover:text-cyan-400 transition-colors">
+            {isLoadingStations ? 'Loading...' : 'Refresh'}
+          </button>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {mockShows.slice(0, 6).map(show => (
-            <Link key={show.id} to={`/shows`}
-              className="group relative rounded-2xl overflow-hidden card-hover"
-              style={{ border: '1px solid rgba(255,255,255,0.06)', background: 'rgba(15,15,26,0.7)' }}>
-              <div className="relative h-44 overflow-hidden">
-                <img src={show.coverUrl} alt={show.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                <div className="absolute inset-0"
-                  style={{ background: 'linear-gradient(to top, rgba(5,5,8,0.9), transparent 50%)' }} />
-                {show.isLive && (
+        
+        {isLoadingStations ? (
+          <div className="flex justify-center py-20">
+             <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-purple-500"></div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            {stations.slice(0, 12).map(station => (
+              <div key={station.id}
+                onClick={() => {
+                  setTrack(station);
+                  setPlaying(true);
+                }}
+                className="group relative rounded-2xl overflow-hidden card-hover cursor-pointer"
+                style={{ border: '1px solid rgba(255,255,255,0.06)', background: 'rgba(15,15,26,0.7)' }}>
+                <div className="relative h-40 overflow-hidden bg-black/50 flex flex-col items-center justify-center p-6">
+                  <img src={station.coverUrl} alt={station.title}
+                    className="w-20 h-20 object-contain drop-shadow-2xl transition-transform duration-500 group-hover:scale-110" 
+                    onError={(e) => (e.currentTarget.src = 'https://images.unsplash.com/photo-1598555819779-16b7be352b21?w=300&q=80')} />
+                  
+                  {/* Play Overlay */}
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <div className="w-14 h-14 rounded-full bg-purple-600 flex items-center justify-center shadow-[0_0_30px_rgba(147,51,234,0.6)]">
+                      <Play size={24} fill="white" className="ml-1" />
+                    </div>
+                  </div>
+
                   <div className="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full"
                     style={{ background: 'rgba(239,68,68,0.9)' }}>
                     <span className="live-dot" style={{ width: 6, height: 6 }} />
                     <span className="text-xs font-bold text-white font-heading">LIVE</span>
                   </div>
-                )}
-                {show.listenerCount && show.listenerCount > 0 && (
-                  <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-1 rounded-full glass">
-                    <Users size={10} className="text-gray-300" />
-                    <span className="text-xs text-gray-300">{show.listenerCount.toLocaleString()}</span>
-                  </div>
-                )}
+                </div>
+                <div className="p-4 border-t border-white/5">
+                  <span className="text-xs text-purple-400 font-heading tracking-wider truncate block overflow-hidden">
+                    {station.genre?.toUpperCase() || 'GENERAL'}
+                  </span>
+                  <h3 className="font-heading font-bold text-white mt-1 group-hover:text-purple-300 transition-colors truncate">
+                    {station.title}
+                  </h3>
+                  <p className="text-sm text-gray-400 mt-1 truncate">{station.artist}</p>
+                </div>
               </div>
-              <div className="p-4">
-                <span className="text-xs text-purple-400 font-heading tracking-wider">{show.category.toUpperCase()}</span>
-                <h3 className="font-heading font-bold text-white mt-1 group-hover:text-purple-300 transition-colors">{show.title}</h3>
-                <p className="text-sm text-gray-400 mt-1">with {show.djName}</p>
-                <p className="text-xs text-gray-500 mt-2 line-clamp-2">{show.description}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* DJ Highlights */}
@@ -201,7 +221,7 @@ export default function HomePage() {
                 <div className="w-full h-full rounded-full overflow-hidden"
                   style={{
                     border: dj.isOnAir ? '2px solid #a855f7' : '2px solid rgba(255,255,255,0.1)',
-                    boxShadow: dj.isOnAir ? '0 0 15px rgba(124,58,237,0.5)' : 'none',
+                    boxShadow: dj.isOnAir ? '0 0 15px rgba(var(--color-primary-rgb),0.5)' : 'none',
                   }}>
                   <img src={dj.avatarUrl} alt={dj.name} className="w-full h-full object-cover" />
                 </div>

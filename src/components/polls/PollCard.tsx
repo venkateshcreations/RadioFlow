@@ -34,7 +34,7 @@ export default function PollCard({ poll }: PollCardProps) {
 
   return (
     <div className="rounded-2xl p-5 glass card-hover"
-      style={{ border: '1px solid rgba(124,58,237,0.2)' }}>
+      style={{ border: '1px solid rgba(var(--color-primary-rgb),0.2)' }}>
       <div className="flex items-center gap-2 mb-3">
         <BarChart2 size={16} className="text-purple-400" />
         <span className="text-xs font-heading tracking-wider text-purple-400">LIVE POLL</span>
@@ -59,9 +59,9 @@ export default function PollCard({ poll }: PollCardProps) {
               style={{
                 background: voted ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.05)',
                 border: isMyVote
-                  ? '1px solid rgba(124,58,237,0.6)'
+                  ? '1px solid rgba(var(--color-primary-rgb),0.6)'
                   : isWinning && voted
-                  ? '1px solid rgba(34,211,238,0.4)'
+                  ? '1px solid rgba(var(--color-accent-rgb),0.4)'
                   : '1px solid rgba(255,255,255,0.08)',
                 cursor: voted ? 'default' : 'pointer',
               }}>
@@ -71,7 +71,7 @@ export default function PollCard({ poll }: PollCardProps) {
                   style={{
                     width: `${pct}%`,
                     background: isMyVote
-                      ? 'linear-gradient(90deg, rgba(124,58,237,0.3), rgba(124,58,237,0.1))'
+                      ? 'linear-gradient(90deg, rgba(var(--color-primary-rgb),0.3), rgba(var(--color-primary-rgb),0.1))'
                       : 'rgba(255,255,255,0.04)',
                   }} />
               )}

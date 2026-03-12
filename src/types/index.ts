@@ -8,6 +8,7 @@ export interface Track {
   duration: number // seconds
   coverUrl: string
   genre?: string
+  streamUrl?: string
 }
 
 export interface Show {
@@ -118,6 +119,8 @@ export interface AnalyticsData {
 }
 
 export type UserRole = 'listener' | 'dj' | 'admin' | 'super-admin'
+
+export type ThemeType = 'neon' | 'crimson' | 'emerald';
 
 export interface User {
   id: string
