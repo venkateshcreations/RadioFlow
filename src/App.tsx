@@ -11,11 +11,27 @@ import DJDashboardPage from './pages/dj/DJDashboardPage'
 import AdminPage from './pages/admin/AdminPage'
 
 export default function App() {
-  const theme = useAppStore(state => state.theme)
+  const { theme, setListenerCount } = useAppStore()
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
   }, [theme])
+
+  useEffect(() => {
+    // Simulate initial live listeners
+    let currentListeners = Math.floor(Math.random() * 4000) + 1000;
+    setListenerCount(currentListeners);
+
+    // Fluctuate listeners every 5 seconds to make it look alive
+    const interval = setInterval(() => {
+      const change = Math.floor(Math.random() * 15) - 5; // Changes between -5 and +9
+      currentListeners += change;
+      if (currentListeners < 0) currentListeners = 0;
+      setListenerCount(currentListeners);
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, [setListenerCount]);
 
   return (
     <BrowserRouter>
