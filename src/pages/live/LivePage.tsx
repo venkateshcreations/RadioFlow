@@ -31,7 +31,7 @@ export default function LivePage() {
       <div className="max-w-6xl mx-auto">
         
         {/* Header */}
-        <div className="flex items-center gap-2 mb-8">
+        <div className="flex items-center gap-2 mb-8 pt-8 lg:pt-10">
           <span className="live-dot" />
           <span className="text-sm font-heading tracking-widest text-red-400">BROADCASTING LIVE</span>
         </div>

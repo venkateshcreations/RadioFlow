@@ -32,7 +32,7 @@ export default function SchedulePage() {
       <div className="max-w-5xl mx-auto">
         
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pt-8 lg:pt-10">
           <div>
             <h1 className="font-heading font-bold text-3xl text-white">Programme Schedule</h1>
             <p className="text-gray-400 mt-1">Plan your listening sessions</p>

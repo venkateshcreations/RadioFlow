@@ -12,7 +12,7 @@ export default function DJsPage() {
     <div className="page-enter min-h-screen pb-28 pt-16 lg:pt-0 px-6 lg:px-10 py-8">
       <div className="max-w-5xl mx-auto">
         
-        <div className="mb-8">
+        <div className="mb-8 pt-8 lg:pt-10">
           <h1 className="font-heading font-bold text-3xl text-white">Resident DJs</h1>
           <p className="text-gray-400 mt-1">Meet the voices behind the frequencies</p>
         </div>
